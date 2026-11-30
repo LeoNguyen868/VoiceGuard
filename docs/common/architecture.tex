@@ -13,7 +13,7 @@
   \node[part, below=4mm of api] (pre) {\textbf{Lớp lọc số}\\{\scriptsize danh sách đen, số đã định danh, số lạ}};
   \node[part, below=4mm of pre] (win) {\textbf{Cắt và gom cửa sổ}\\{\scriptsize cửa sổ 4 s, bước 2 s, gom lô các cuộc gọi}};
   \node[part, below=4mm of win] (model) {\textbf{Mô hình CNN-Transformer}\\{\scriptsize encoder 14 lớp, classifier}};
-  \node[part, below=4mm of model] (pol) {\textbf{Chính sách theo kênh}\\{\scriptsize ngưỡng, tỷ lệ giả mạo, mức cảnh báo}};
+  \node[part, below=4mm of model] (pol) {\textbf{Chính sách theo kênh}\\{\scriptsize ngưỡng, mức nghi vấn, mức cảnh báo}};
   \foreach \a/\b in {api/pre,pre/win,win/model,model/pol} \draw[flow] (\a) -- (\b);
   \begin{scope}[on background layer]
     \node[draw=navy,line width=1pt,rounded corners=3pt,fill=white,fit=(api)(pol),inner sep=8pt,

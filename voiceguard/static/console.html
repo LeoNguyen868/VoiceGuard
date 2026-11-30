@@ -172,7 +172,7 @@ const clock = t => { if (!t) return "–"; const d = new Date(t * 1000), p = n =
   return `${p(d.getHours())}:${p(d.getMinutes())} ${p(d.getDate())}/${p(d.getMonth() + 1)}`; };
 const dur = s => s == null ? "–" : `${(s / 60) | 0}:${String(Math.round(s % 60)).padStart(2, "0")}`;
 const lvlTag = l => l ? `<span class="lvl ${l}">${DOT}${LEVEL[l].w}</span>` : `<span class="lvl">Đang phân tích...</span>`;
-const pct = c => c.spoof_percent == null ? "" : `${Math.round(c.spoof_percent)}%<small>nguy cơ giả mạo</small>`;
+const pct = c => c.spoof_percent == null ? "" : `${Math.round(c.spoof_percent)}<small>mức nghi vấn</small>`;
 async function api(path, opt) {
   const r = await fetch(path, opt);
   if (r.status === 401) { location.replace("/login"); throw new Error("Phiên đăng nhập đã hết hạn"); }
@@ -203,7 +203,7 @@ function beep() {
 }
 function toast(c) {
   const t = document.createElement("div"); t.className = "toast";
-  t.innerHTML = `<b>Cảnh báo nguy cơ cao</b>${esc(c.caller_masked)} · ${esc(CH[c.channel] || c.channel)}${c.spoof_percent != null ? ` · ${Math.round(c.spoof_percent)}% nguy cơ giả mạo` : " · Thuê bao thuộc Blacklist"}`;
+  t.innerHTML = `<b>Cảnh báo nguy cơ cao</b>${esc(c.caller_masked)} · ${esc(CH[c.channel] || c.channel)}${c.spoof_percent != null ? ` · mức nghi vấn ${Math.round(c.spoof_percent)}/100` : " · Thuê bao thuộc Blacklist"}`;
   t.onclick = () => { openCall(c.id); t.remove(); };
   $("toasts").append(t); setTimeout(() => t.remove(), 9000); beep();
 }
@@ -279,11 +279,11 @@ function renderLive() {
   const hi = calls.filter(c => c.risk_level === "HIGH").length, me = calls.filter(c => c.risk_level === "MEDIUM").length;
   $("view").innerHTML = `
     ${tool(`<span class="count">${calls.length} cuộc gọi đang diễn ra${hi ? ` · <b style="color:var(--bad)">${hi} rủi ro cao</b>` : ""}${me ? ` · <b style="color:var(--warn)">${me} cần xác minh</b>` : ""}</span>`)}
-    <div class="card"><div class="tablewrap"><table><thead><tr><th>Số gọi đến</th><th>Trạng thái số</th><th>Kênh cuộc gọi</th><th>Thời lượng</th><th>Biểu đồ rủi ro</th><th>Tỷ lệ giả mạo</th><th>Mức cảnh báo</th><th>Thao tác</th></tr></thead><tbody>
+    <div class="card"><div class="tablewrap"><table><thead><tr><th>Số gọi đến</th><th>Trạng thái số</th><th>Kênh cuộc gọi</th><th>Thời lượng</th><th>Biểu đồ rủi ro</th><th>Mức nghi vấn</th><th>Mức cảnh báo</th><th>Thao tác</th></tr></thead><tbody>
       ${calls.map(c => `<tr class="click ${c.risk_level || ""} ${c.flash ? "flash" : ""}" data-id="${c.id}">
         <td class="num"><b>${esc(c.caller_masked)}</b></td><td><span class="chip ${c.category}">${CAT[c.category] || c.category}</span></td>
         <td>${esc(CH[c.channel] || c.channel)}</td><td class="num">${dur(c.duration_s)}</td><td>${spark(c.windows, c.policy)}</td>
-        <td class="num pctcell ${c.risk_level || ""}">${c.spoof_percent == null ? (c.screened_by === "prefilter" ? "chặn do Blacklist" : "–") : Math.round(c.spoof_percent) + "%"}</td>
+        <td class="num pctcell ${c.risk_level || ""}">${c.spoof_percent == null ? (c.screened_by === "prefilter" ? "chặn do Blacklist" : "–") : Math.round(c.spoof_percent)}</td>
         <td>${lvlTag(c.risk_level)}</td><td>${c.action ? `<span class="chip act">${ACT[c.action]}</span>` : "–"}</td></tr>`).join("")
         || `<tr><td colspan="8" class="empty">Hiện không có cuộc gọi nào đang hoạt động</td></tr>`}
     </tbody></table></div></div>
@@ -292,10 +292,10 @@ function renderLive() {
   bindRows();
 }
 function callTable(rows, review) {
-  return `<div class="tablewrap"><table><thead><tr><th>Thời gian</th><th>Số gọi đến</th><th>Trạng thái số</th><th>Kênh cuộc gọi</th><th>Thời lượng</th><th>Rủi ro cao nhất</th><th>Tỷ lệ giả mạo</th><th>Thao tác</th>${review ? "<th>Kết luận xác minh</th>" : ""}</tr></thead><tbody>
+  return `<div class="tablewrap"><table><thead><tr><th>Thời gian</th><th>Số gọi đến</th><th>Trạng thái số</th><th>Kênh cuộc gọi</th><th>Thời lượng</th><th>Rủi ro cao nhất</th><th>Mức nghi vấn</th><th>Thao tác</th>${review ? "<th>Kết luận xác minh</th>" : ""}</tr></thead><tbody>
     ${rows.map(c => `<tr class="click" data-id="${c.id}"><td class="num">${clock(c.started_at)}</td><td class="num">${esc(c.caller_masked)}</td>
       <td><span class="chip ${c.category}">${CAT[c.category] || ""}</span></td><td>${esc(CH[c.channel] || c.channel)}</td><td class="num">${dur(c.duration_s)}</td>
-      <td>${lvlTag(c.max_level)}</td><td class="num pctcell ${c.max_level || ""}">${c.spoof_percent == null ? (c.screened_by === "prefilter" ? "chặn do Blacklist" : "–") : Math.round(c.spoof_percent) + "%"}</td>
+      <td>${lvlTag(c.max_level)}</td><td class="num pctcell ${c.max_level || ""}">${c.spoof_percent == null ? (c.screened_by === "prefilter" ? "chặn do Blacklist" : "–") : Math.round(c.spoof_percent)}</td>
       <td>${c.action ? ACT[c.action] : "–"}</td>${review ? `<td>${c.verdict === "fraud" ? '<span class="lvl HIGH">Gian lận / Giả mạo</span>' : c.verdict === "genuine" ? '<span class="lvl LOW">Khách chính chủ</span>' : '<span class="lvl MEDIUM">Chờ xác minh</span>'}</td>` : ""}</tr>`).join("")
       || `<tr><td colspan="${review ? 9 : 8}" class="empty">Không có dữ liệu cuộc gọi</td></tr>`}
   </tbody></table></div>`;
@@ -383,7 +383,7 @@ async function refreshDrawer() {
     </dl>
     <div class="verdict ${l}"><div><b>${blocked ? "Chặn do Blacklist" : c.risk_level ? LEVEL[c.risk_level].w : "Đang phân tích..."}</b>
       ${c.risk_level && !blocked ? `<p>${ADVICE[c.risk_level]}</p>` : ""}</div>
-      ${c.spoof_percent != null ? `<div class="p">${Math.round(c.spoof_percent)}%<small style="display:block;font-size:12px;font-weight:500;white-space:nowrap">nguy cơ giả mạo</small></div>` : ""}</div>
+      ${c.spoof_percent != null ? `<div class="p">${Math.round(c.spoof_percent)}<small style="display:block;font-size:12px;font-weight:500;white-space:nowrap">mức nghi vấn</small></div>` : ""}</div>
     ${c.windows.length ? `<h3>Biến thiên rủi ro theo thời gian</h3>${spark(c.windows, c.policy)}` : ""}
     <h3>Bản ghi âm cuộc gọi</h3>
     ${c.recording ? playerHtml(c) : `<p class="note">${live ? "File ghi âm sẵn sàng sau khi kết thúc cuộc gọi" : "Không có bản ghi"}</p>`}

@@ -61,7 +61,7 @@ Mô hình chấm từng cửa sổ 4 giây, bước trượt 2 giây. \key{score
   \end{tabularx}
 \end{table}
 
-\key{spoof\_percent} là xác suất giọng nhân bản (0--100), quy đổi từ điểm bằng hiệu chỉnh Platt của kênh.
+\key{spoof\_percent} là mức nghi vấn trên thang 0--100, quy đổi tuyến tính từng đoạn từ điểm theo hai ngưỡng của kênh: điểm bằng \key{t\_medium} ứng với 50, điểm bằng \key{t\_high} ứng với 90. Tên trường được giữ để tương thích với các tích hợp hiện có. Mức nghi vấn không phải xác suất giọng nhân bản: tỷ lệ cuộc gọi giả mạo thực tế tại tổng đài thấp hơn nhiều so với 50\%, do đó giá trị 50 chỉ có nghĩa là điểm nằm đúng ngưỡng MEDIUM. Hiệu chỉnh Platt chỉ được dùng khi tệp chính sách của kênh có tham số \key{platt}; các tệp chính sách phát hành kèm dịch vụ không có tham số này. Trong kết quả của \ep{/v1/analyze}, trường \key{spoof\_percent\_method} cho biết cách quy đổi đã dùng (\texttt{thresholds} hoặc \texttt{platt}).
 
 \subsection{Kênh thoại}
 

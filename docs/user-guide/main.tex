@@ -22,7 +22,7 @@ Hình~\ref{fig:arch} mô tả vị trí của VoiceGuard giữa kênh thoại v�
   \item lớp lọc số đối chiếu số gọi đến với danh sách đen và danh sách số đã định danh;
   \item âm thanh được cắt thành cửa sổ 4 giây, bước trượt 2 giây, và gom thành lô cùng cửa sổ của các cuộc gọi khác;
   \item mô hình CNN-Transformer chấm điểm từng cửa sổ;
-  \item chính sách ngưỡng của kênh thoại quy điểm thành tỷ lệ giả mạo và mức cảnh báo.
+  \item chính sách ngưỡng của kênh thoại quy điểm thành mức nghi vấn và mức cảnh báo.
 \end{enumerate}
 Kết quả được lưu vào cơ sở dữ liệu và đẩy tới bảng điều khiển ngay khi có cửa sổ mới. Khi cuộc gọi lên mức rủi ro cao hoặc nhân viên tạm giữ giao dịch, hệ thống gửi webhook tới CRM hoặc core banking.
 
@@ -57,7 +57,7 @@ Bảng~\ref{tab:flow} tóm tắt các bước xử lý một cuộc gọi, từ 
 
 \subsection{Mức cảnh báo}
 
-Mỗi cuộc gọi nhận một trong ba mức cảnh báo (Bảng~\ref{tab:levels}). Tỷ lệ giả mạo là xác suất giọng nói là giọng nhân bản, tính từ điểm trung bình của các cửa sổ đã chấm theo hiệu chỉnh riêng của kênh thoại.
+Mỗi cuộc gọi nhận một trong ba mức cảnh báo (Bảng~\ref{tab:levels}). Mức nghi vấn là thang 0--100 tính từ điểm trung bình của các cửa sổ đã chấm và neo theo hai ngưỡng của kênh thoại: điểm bằng ngưỡng trên ứng với 50, điểm bằng ngưỡng dưới ứng với 90. Mức nghi vấn không phải xác suất giọng nói là giọng nhân bản. Tỷ lệ cuộc gọi giả mạo thực tế tại tổng đài thấp hơn nhiều so với 50\%, vì vậy mức nghi vấn 50 chỉ cho biết điểm của cuộc gọi nằm đúng ngưỡng cần xác minh và không được hiểu là khả năng giả mạo 50\%.
 
 \begin{table}[tbp]
   \centering\small
@@ -146,10 +146,10 @@ Màn hình \emph{Cuộc gọi đang diễn ra} (Hình~\ref{fig:live}) liệt kê
   \begin{flushleft}\small
 \begin{legend}
   \item \textbf{Tóm tắt:} số cuộc gọi đang diễn ra, số cuộc gọi rủi ro cao và cần xác minh.
-  \item \textbf{Cột thông tin:} số gọi đến (đã che một phần), trạng thái số, kênh cuộc gọi, thời lượng, biểu đồ rủi ro, tỷ lệ giả mạo, mức cảnh báo và thao tác đã chọn.
+  \item \textbf{Cột thông tin:} số gọi đến (đã che một phần), trạng thái số, kênh cuộc gọi, thời lượng, biểu đồ rủi ro, mức nghi vấn, mức cảnh báo và thao tác đã chọn.
   \item \textbf{Cuộc gọi rủi ro cao:} dòng nền đỏ, luôn nằm đầu bảng. Bấm vào một dòng bất kỳ để mở ngăn chi tiết.
   \item \textbf{Biểu đồ rủi ro:} điểm của từng cửa sổ 4 giây theo thời gian; màu của điểm là mức cảnh báo của cửa sổ đó.
-  \item \textbf{Tỷ lệ giả mạo} hiện tại của cuộc gọi.
+  \item \textbf{Mức nghi vấn} hiện tại của cuộc gọi.
   \item \textbf{Mức cảnh báo} hiện tại: an toàn, cần xác minh hoặc rủi ro cao.
   \item \textbf{Cuộc gọi vừa kết thúc:} các cuộc gọi kết thúc gần nhất, giữ mức cảnh báo cao nhất đạt được trong cuộc gọi.
 \end{legend}
@@ -169,7 +169,7 @@ Bấm vào một cuộc gọi để mở ngăn chi tiết ở cạnh phải (Hì
 \begin{legend}
   \item \textbf{Số gọi đến} của cuộc gọi.
   \item \textbf{Thông tin cuộc gọi:} trạng thái số, kênh cuộc gọi, thời điểm bắt đầu, tình trạng và thời lượng.
-  \item \textbf{Kết luận hiện tại:} mức cảnh báo, khuyến nghị xử lý và tỷ lệ giả mạo.
+  \item \textbf{Kết luận hiện tại:} mức cảnh báo, khuyến nghị xử lý và mức nghi vấn.
   \item \textbf{Biến thiên rủi ro theo thời gian:} điểm từng cửa sổ so với hai ngưỡng của kênh.
   \item \textbf{Thao tác xử lý:} \emph{Đã xác minh, cho phép tiếp tục}; \emph{Yêu cầu xác thực bổ sung}; \emph{Tạm dừng giao dịch}; \emph{Chuyển phòng chống gian lận}. Hai thao tác sau được gửi tới CRM qua webhook để giữ giao dịch.
   \item \textbf{Kết luận xác minh:} ghi chú và hai nút \emph{Xác nhận gian lận \& Chặn số}, \emph{Xác nhận chính chủ}.
@@ -192,7 +192,7 @@ Màn hình \emph{Chờ xác minh} (Hình~\ref{fig:review}) là hàng đợi củ
 \begin{legend}
   \item \textbf{Bộ lọc:} \emph{Chờ xác minh} chỉ hiện cuộc gọi chưa có kết luận; \emph{Tất cả hồ sơ} hiện mọi cuộc gọi bị gắn cờ.
   \item \textbf{Làm mới} danh sách.
-  \item \textbf{Cột thông tin:} thời gian, số gọi đến, trạng thái số, kênh, thời lượng, mức rủi ro cao nhất, tỷ lệ giả mạo, thao tác của nhân viên và kết luận xác minh.
+  \item \textbf{Cột thông tin:} thời gian, số gọi đến, trạng thái số, kênh, thời lượng, mức rủi ro cao nhất, mức nghi vấn, thao tác của nhân viên và kết luận xác minh.
   \item \textbf{Kết luận xác minh:} \emph{Chờ xác minh}, \emph{Gian lận / Giả mạo} hoặc \emph{Khách chính chủ}.
 \end{legend}
   \end{flushleft}
@@ -301,7 +301,7 @@ Kết quả hiện ở cột bên phải (Hình~\ref{fig:checkres}).
   \label{fig:checkres}
   \begin{flushleft}\small
 \begin{legend}
-  \item \textbf{Kết luận} và tỷ lệ giả mạo.
+  \item \textbf{Kết luận} và mức nghi vấn.
   \item \textbf{Thang đo} từ giả mạo tới giọng thật; vạch tròn là vị trí của tệp.
   \item \textbf{Khuyến nghị xử lý} theo mức cảnh báo.
   \item \textbf{Phân đoạn nghi vấn:} số đoạn có dấu hiệu bất thường và thanh màu theo từng đoạn; bấm để nghe đoạn nghi vấn nhất.

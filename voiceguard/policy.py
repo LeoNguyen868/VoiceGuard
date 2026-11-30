@@ -22,8 +22,9 @@ class Policy:
     t_medium: float  # t_high <= score < t_medium -> MEDIUM (FRR 7%: extra verification budget)
     calibrated: bool = False
     source: str = "mặc định, chưa qua hiệu chuẩn"
-    # Platt scaling P(spoof | score) = 1 / (1 + exp(a * score + b)), fitted per channel with equal priors
-    # (python -m voiceguard.calibrate). Empty: the percentage is estimated from the two thresholds.
+    # Optional Platt scaling P(spoof | score) = 1 / (1 + exp(a * score + b)), fitted per channel with equal
+    # priors (python -m voiceguard.calibrate). Used only if a policy file provides "platt"; the released
+    # files in configs/policy do not, so spoof_percent is the threshold-anchored suspicion level below.
     platt: dict = field(default_factory=dict)
 
     def decide(self, score):
@@ -36,8 +37,12 @@ class Policy:
         return level, LEVELS[level]
 
     def spoof_percent(self, score):
-        """(Percentage that the audio is spoofed, method). Calibrated when Platt parameters are known;
-        otherwise a piecewise estimate anchored at the thresholds: t_medium -> 50%, t_high -> 90%."""
+        """(Suspicion level 0-100, method). The JSON field keeps the name spoof_percent for compatibility.
+
+        Without Platt parameters (the released policy files) this is a piecewise-linear scale anchored at
+        the channel's thresholds: t_medium -> 50, t_high -> 90. It is NOT a probability: the real share of
+        cloned voices among calls is far below 50%, so 50 means "at the MEDIUM threshold", not "even odds".
+        With Platt parameters it is P(spoof | score) x 100 under equal priors, still not the real-world rate."""
         if self.platt:
             z = self.platt["a"] * score + self.platt["b"]
             return 100.0 / (1.0 + math.exp(max(-60.0, min(60.0, z)))), "platt"

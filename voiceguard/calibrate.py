@@ -1,4 +1,7 @@
-"""Turn detector scores into a percentage: Platt scaling per channel.
+"""Optional Platt scaling per channel: turn detector scores into P(spoof | score) under equal priors.
+
+Not applied to the released policy files in configs/policy, which carry no "platt" parameters; without
+them spoof_percent is the threshold-anchored suspicion level of Policy.spoof_percent, not a probability.
 
 The bona fide logit is not a probability: a softmax over the two logits is close to 0 or 1 for almost
 every clip. This fits P(spoof | score) = 1 / (1 + exp(a * score + b)) on labelled scores of one channel,

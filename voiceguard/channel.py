@@ -30,7 +30,7 @@ CHANNELS = {
     "g722": (["-ar", "16000", "-c:a", "g722", "-f", "g722"], ["-f", "g722"],
              "G.722 64 kbit/s, 16 kHz (Tổng đài IP / VoIP băng rộng)"),
     "opus12": (["-ar", "16000", "-c:a", "libopus", "-b:a", "12k", "-application", "voip",
-                "-f", "ogg"], [], "Opus 12 kbit/s (Ứng dụng gọi OTT: Zalo, Messenger)"),
+                "-f", "ogg"], [], "Opus 12 kbit/s (Ứng dụng gọi OTT: Messenger, WhatsApp)"),
     "mp3_32": (["-ar", "16000", "-c:a", "libmp3lame", "-b:a", "32k", "-f", "mp3"], [],
                "MP3 32 kbit/s (Tin nhắn thoại OTT, mạng xã hội)"),
 }

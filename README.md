@@ -73,7 +73,7 @@ uvicorn voiceguard.api:app --port 8000      # mở http://localhost:8000
 - Giao diện web gồm:
   - thư viện mẫu giọng thật và giả để nghe và phân tích, có nhãn để đối chiếu kết luận;
   - tải tệp và ghi âm từ micro;
-  - chọn kênh mô phỏng kèm ví dụ ứng dụng (Zalo, Messenger: Opus; di động 3G, 4G: AMR-NB; VoLTE: AMR-WB; tổng đài: G.711);
+  - chọn kênh mô phỏng kèm ví dụ ứng dụng (Messenger, WhatsApp: Opus; di động 3G, 4G: AMR-NB; VoLTE: AMR-WB; tổng đài: G.711);
   - so sánh cùng một âm thanh qua các kênh;
   - điểm từng cửa sổ 4 s so với hai ngưỡng.
 - Biến môi trường:

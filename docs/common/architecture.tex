@@ -22,7 +22,7 @@
 
   % Callers and lines (left column)
   \node[ext, left=26mm of api] (caller) {\textbf{Người gọi}\\{\scriptsize khách hàng, hoặc kẻ gian dùng giọng nhân bản}};
-  \node[ext, below=9mm of caller] (lines) {\textbf{Kênh thoại}\\{\scriptsize Zalo, Messenger (Opus); di động (GSM, AMR-NB); VoLTE (AMR-WB); cố định (G.711)}};
+  \node[ext, below=9mm of caller] (lines) {\textbf{Kênh thoại}\\{\scriptsize Messenger, WhatsApp (Opus); di động (GSM, AMR-NB); VoLTE (AMR-WB); cố định (G.711)}};
   \node[ext, below=9mm of lines] (pbx) {\textbf{Tổng đài doanh nghiệp}\\{\scriptsize PBX / IPCC và bộ kết nối}};
   \draw[flow] (caller) -- (lines);
   \draw[flow] (lines) -- (pbx);

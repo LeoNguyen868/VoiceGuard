@@ -1,7 +1,7 @@
 """Simulate a PBX: many concurrent calls streaming audio to a running VoiceGuard service in real time.
 
 Each call picks a caller (registered customer, unknown, hidden, or a known fraudster), a line channel
-(Zalo/Messenger = Opus, mobile = AMR-NB, VoLTE = AMR-WB, PBX = G.711), and a clip from the sample
+(Messenger/WhatsApp = Opus, mobile = AMR-NB, VoLTE = AMR-WB, PBX = G.711), and a clip from the sample
 library (samples/manifest.json, spoofed clips go to fraudster calls more often) or a synthetic signal.
 The clip is passed through the line's codec with ffmpeg, then sent as 16 kHz 16-bit PCM in chunks at
 the speed of speech, exactly as a PBX connector would.

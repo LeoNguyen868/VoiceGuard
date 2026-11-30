@@ -8,6 +8,8 @@ Mô hình triển khai là **bản 14 lớp**:
 
 So với mô hình gốc 24 lớp, bản này bền hơn khi âm thanh đi qua các codec thoại tốc độ bit thấp (Opus, AMR-NB, GSM), và suy luận rẻ hơn vì chỉ chạy 14/24 lớp. Số liệu tham chiếu ở `results/reference.md`.
 
+Độ chính xác được kiểm chứng trên dữ liệu tiếng Anh (In-the-Wild, ASVspoof 5). Với cuộc gọi tiếng Việt, cần huấn luyện lại classifier bằng giọng thật tiếng Việt; đây là hướng phát triển của đồ án.
+
 ## Cấu trúc
 
 | Thư mục | Nội dung |
@@ -48,7 +50,7 @@ python -m voiceguard.convert assemble --base weights/nes2netx_itw_vg.pt --head w
 
 | Công việc | Màn hình (`http://<máy chủ>:8000/`) |
 |---|---|
-| Theo dõi cuộc gọi | **Cuộc gọi trực tiếp:** mức rủi ro và khả năng giả của từng cuộc gọi, cập nhật mỗi 2 giây; cuộc gọi rủi ro cao lên đầu, có âm báo; nút xác minh, tạm giữ giao dịch, chuyển chống gian lận |
+| Theo dõi cuộc gọi | **Cuộc gọi trực tiếp:** mức rủi ro và mức nghi vấn của từng cuộc gọi, cập nhật mỗi 2 giây; cuộc gọi rủi ro cao lên đầu, có âm báo; nút xác minh, tạm giữ giao dịch, chuyển chống gian lận |
 | Điều tra | **Hàng đợi điều tra:** cuộc gọi cần xác minh hoặc rủi ro cao đã kết thúc; kết luận gian lận (tự đưa số vào blacklist) hoặc khách thật<br>**Danh sách số:** blacklist, số đã đăng ký, số được đề xuất chặn (gọi tới nhiều lần ở mức rủi ro cao) |
 | Giám sát | **Tổng quan:** số cuộc gọi, cảnh báo, chặn, gian lận đã xác nhận, tỷ lệ cảnh báo nhầm, độ trễ |
 | Kiểm tra tệp | Tải lên tin nhắn thoại hoặc bản ghi để kiểm tra (cũng mở riêng ở `/check`) |

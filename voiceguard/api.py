@@ -18,7 +18,7 @@ Environment variables:
   VG_WEBHOOK_URL URL that receives a JSON POST when a call reaches HIGH or an agent holds or transfers it
   VG_RECORD      flagged (default): keep the audio of calls that reached MEDIUM or HIGH, for review;
                  all: keep every call; none: keep no audio
-  VG_RECORD_DAYS recordings older than this are deleted at start-up (default 30)
+  VG_RECORD_DAYS recordings older than this are deleted at start-up and then every hour (default 30)
   VG_API_KEY     key of the PBX connector ("Authorization: Bearer <key>") for /v1/calls and /v1/analyze
   VG_ADMIN_PASSWORD  password of the first admin account, created when the database has no user; without it a
                  random password is written to data/admin-password.txt
@@ -58,7 +58,6 @@ import torch
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, Response, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse, RedirectResponse, StreamingResponse
-from fastapi.staticfiles import StaticFiles
 
 from .audio import SR, load_audio, repeat_pad, rms_dbfs
 from .batcher import WindowBatcher
@@ -146,11 +145,27 @@ def _rec_dir():
     return d
 
 
+PURGE_EVERY_S = 3600
+
+
 def _purge_recordings():
     days = float(os.environ.get("VG_RECORD_DAYS", 30))
     for f in _rec_dir().glob("*"):
-        if f.stat().st_mtime < time.time() - days * 86400:
-            f.unlink(missing_ok=True)
+        try:
+            if f.stat().st_mtime < time.time() - days * 86400:
+                f.unlink(missing_ok=True)
+        except FileNotFoundError:
+            pass
+
+
+async def _purge_loop():
+    """Delete expired recordings every PURGE_EVERY_S seconds while the service runs."""
+    while True:
+        await asyncio.sleep(PURGE_EVERY_S)
+        try:
+            await asyncio.to_thread(_purge_recordings)
+        except Exception as e:  # keep the loop alive; the next pass retries
+            print(f"VoiceGuard: recording purge failed: {e}")
 
 
 def _finish_recording(call):
@@ -302,6 +317,22 @@ def _startup():
     _purge_recordings()
 
 
+@app.on_event("startup")
+async def _start_purge():
+    _state["purge_task"] = asyncio.create_task(_purge_loop())
+
+
+@app.on_event("shutdown")
+async def _stop_purge():
+    task = _state.pop("purge_task", None)
+    if task:
+        task.cancel()
+        try:
+            await task
+        except asyncio.CancelledError:
+            pass
+
+
 @app.get("/")
 def console(request: Request):
     if not _store().session_user(request.cookies.get(COOKIE)):
@@ -325,16 +356,26 @@ def samples(user=Depends(need())):
     return json.loads(f.read_text(encoding="utf-8"))
 
 
-if SAMPLES.is_dir():
-    app.mount("/samples", StaticFiles(directory=SAMPLES), name="samples")
+@app.get("/samples/{name:path}")
+def sample_file(name: str, user=Depends(need())):
+    """Audio of a sample clip, for logged-in console users only."""
+    root = SAMPLES.resolve()
+    f = (root / name).resolve()
+    if root not in f.parents or not f.is_file():
+        raise HTTPException(404, "Không có tệp mẫu này")
+    return FileResponse(f)
 
 
 @app.get("/health")
-def health():
+def health(request: Request):
+    """Liveness without authentication; configuration details only for a console user or the PBX connector."""
+    brief = dict(status="ok", model_loaded="detector" in _state, version=app.version)
+    if _current(request) is None:
+        return brief
     det = _get()
     counts = _store().count_numbers()
     b = _state["batcher"]
-    return dict(status="ok", device=_state["device"], fp16=det.fp16, model=_state["model_info"],
+    return dict(brief, device=_state["device"], fp16=det.fp16, model=_state["model_info"],
                 policy=det.policy.to_dict(), channels=list(CHANNELS),
                 channel_info={c: dict(description=CHANNELS[c][2], available=available_channels()[c],
                                       calibrated=c in _state["channel_policies"]) for c in CHANNELS},

@@ -39,7 +39,7 @@ Bảng điều khiển web dùng chính các API này; tài liệu \emph{Hướn
   \item Địa chỉ gốc: \ep{http://<máy chủ>:8000}; mọi đường dẫn trong tài liệu tính từ địa chỉ này.
   \item Tham số của yêu cầu \texttt{POST} được gửi dạng form (\texttt{application/x-www-form-urlencoded} hoặc \texttt{multipart/form-data}); âm thanh cuộc gọi được gửi dạng nhị phân (\texttt{application/octet-stream}).
   \item Phản hồi là JSON UTF-8. Thời điểm là Unix time tính bằng giây (số thực).
-  \item Số điện thoại không bao giờ được trả về nguyên dạng: phản hồi chỉ chứa dạng đã che (\texttt{0912***678}) và mã băm có salt (\texttt{key}).
+  \item Số điện thoại không bao giờ được trả về nguyên dạng: phản hồi chỉ chứa dạng đã che, giữ ba chữ số cuối (\texttt{*******678}), và mã băm có salt (\texttt{key}).
 \end{itemize}
 
 \subsection{Mức cảnh báo và điểm}
@@ -323,7 +323,7 @@ Trả về danh sách cuộc gọi, mới nhất trước, mỗi phần tử có
 {
   "id": "04e6b765425c408393282c5794781cdc", "status": "ended",
   "started_at": 1794974571.22, "ended_at": 1794974602.84,
-  "caller_masked": "0912***678", "category": "unknown", "channel": "opus12",
+  "caller_masked": "*******678", "category": "unknown", "channel": "opus12",
   "agent": "nv01", "recording_ref": "REC-20261118-0001", "duration_s": 31.5,
   "n_windows": 14, "score": -20.12, "spoof_percent": 95.8,
   "risk_level": "HIGH", "max_level": "HIGH", "screened_by": "model", "recording": 1,
@@ -357,7 +357,7 @@ Kết luận \texttt{fraud} tự động đưa số gọi đến vào danh sách
 \GET{/v1/numbers?list=blacklist|registered|suggested}
 Danh sách đen, số đã định danh, hoặc số đề xuất chặn (số có từ hai cuộc gọi ở mức HIGH trong 30 ngày gần nhất, chưa nằm trong danh sách đen).
 \begin{code}
-[ { "key": "48721361535dafb09856ca1aba5956d5", "masked": "0901***567",
+[ { "key": "48721361535dafb09856ca1aba5956d5", "masked": "*******567",
     "added_at": 1794974156.47, "source": "Thêm thủ công",
     "note": "Báo cáo từ khách hàng", "calls": 0, "last_call": null } ]
 \end{code}
@@ -386,8 +386,12 @@ Hai danh sách cũng được nạp khi khởi động từ tệp văn bản (m�
 \end{code}
 
 \GET{/health}
-\who{không}
-Trạng thái dịch vụ: thiết bị, mô hình, ngưỡng mặc định, các kênh và tình trạng hiệu chỉnh, kích thước danh sách số, thống kê gom lô (\key{batches}, \key{windows}, \key{open\_calls}). Dùng cho giám sát hạ tầng.
+\who{không cho phần tóm tắt; phiên đăng nhập hoặc khóa tổng đài cho phần chi tiết}
+Không xác thực, endpoint chỉ trả trạng thái, việc đã nạp mô hình và phiên bản dịch vụ; phần này dùng cho giám sát hạ tầng.
+\begin{code}
+{ "status": "ok", "model_loaded": true, "version": "0.2" }
+\end{code}
+Khi có phiên đăng nhập hoặc khóa tổng đài, phản hồi có thêm thông tin chi tiết: thiết bị, mô hình (gồm \key{base\_sha256} và \key{head\_sha256} của hai tệp dựng checkpoint), ngưỡng mặc định, các kênh và tình trạng hiệu chỉnh, kích thước danh sách số, thống kê gom lô (\key{batches}, \key{windows}, \key{open\_calls}).
 
 % =====================================================================
 \section{Webhook}
@@ -395,7 +399,7 @@ Trạng thái dịch vụ: thiết bị, mô hình, ngưỡng mặc định, cá
 Khi đặt \texttt{VG\_WEBHOOK\_URL}, dịch vụ gửi \texttt{POST} JSON tới địa chỉ này trong hai trường hợp: cuộc gọi lần đầu lên mức HIGH (\texttt{type = "alert"}) và nhân viên chọn \texttt{hold} hoặc \texttt{transfer} (\texttt{type = "action"}). Thân yêu cầu cùng dạng với sự kiện SSE; \key{call} là bản ghi cuộc gọi như \ep{GET /v1/calls/\{call\_id\}}. Dịch vụ gửi một lần, thời gian chờ 3 giây, không thử lại; hệ thống nhận nên đối chiếu bằng \key{call.id} hoặc \key{call.recording\_ref}.
 \begin{code}
 { "type": "alert",
-  "call": { "id": "04e6b7...", "caller_masked": "0912***678", "channel": "opus12",
+  "call": { "id": "04e6b7...", "caller_masked": "*******678", "channel": "opus12",
             "agent": "nv01", "recording_ref": "REC-20261118-0001",
             "risk_level": "HIGH", "spoof_percent": 96.3, ... } }
 \end{code}
@@ -418,7 +422,7 @@ Dịch vụ chạy bằng \texttt{uvicorn voiceguard.api:app --host 0.0.0.0 --po
     VG\_SESSION\_HOURS & Thời hạn phiên đăng nhập, mặc định 12 giờ \\
     VG\_DB & Tệp SQLite, mặc định \texttt{data/voiceguard.db} \\
     VG\_RECORD & \texttt{flagged} (mặc định), \texttt{all} hoặc \texttt{none} \\
-    VG\_RECORD\_DAYS & Số ngày giữ bản ghi âm, mặc định 30 \\
+    VG\_RECORD\_DAYS & Số ngày giữ bản ghi âm, mặc định 30; bản ghi quá hạn bị xóa khi khởi động và sau mỗi giờ \\
     VG\_WEBHOOK\_URL & Địa chỉ nhận webhook \\
     VG\_BLACKLIST, VG\_REGISTERED & Tệp số điện thoại nạp khi khởi động \\
     VG\_CKPT, VG\_POLICY & Checkpoint và ngưỡng mặc định \\

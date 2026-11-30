@@ -1,8 +1,9 @@
 """Call history, number lists and operator feedback, in SQLite (standard library, one file).
 
 Phone numbers are never stored in clear: a number is kept as a salted SHA-256 key (to match the
-blacklist and count repeat callers) and a masked form for display ("0912***678"). Audio of flagged calls
-is kept for review as a WAV file (see api.py, VG_RECORD); the table only holds whether it exists.
+blacklist and count repeat callers) and a masked form for display that shows only the last three digits
+("*******678"). Audio of flagged calls is kept for review as a WAV file (see api.py, VG_RECORD); the
+table only holds whether it exists.
 """
 import hashlib
 import hmac
@@ -45,7 +46,7 @@ def mask(number):
     d = normalize(number)
     if not d:
         return "số ẩn" if (number or "").strip() else "không có số"
-    return d[:4] + "***" + d[-3:] if len(d) > 7 else d[:2] + "***"
+    return "*******" + d[-3:] if len(d) > 6 else "*******"
 
 
 class Store:

@@ -79,7 +79,7 @@ uvicorn voiceguard.api:app --port 8000      # mở http://localhost:8000
   - `VG_REGISTERED`, `VG_BLACKLIST`: danh sách số cho lớp lọc;
   - `VG_RANDOM=tiny`: trọng số ngẫu nhiên, chỉ để thử giao diện.
 - API:
-  - `GET /health`;
+  - `GET /health`: không cần đăng nhập, chỉ trả trạng thái, việc đã nạp mô hình và phiên bản; cấu hình chi tiết chỉ trả cho phiên đăng nhập hoặc khóa tổng đài;
   - `POST /v1/analyze` (multipart: `file`, `mode` = `window` | `full`, `channel`, `caller_number`);
   - cuộc gọi streaming: `POST /v1/calls`, `POST /v1/calls/{id}/audio` (PCM 16-bit 16 kHz), `POST /v1/calls/{id}/end`.
 - Score là logit lớp thật: cao hơn là giống thật hơn. Audit log không lưu âm thanh và số điện thoại.

@@ -15,11 +15,12 @@ So với mô hình gốc 24 lớp, bản này bền hơn khi âm thanh đi qua c
 | `voiceguard/` | Mã nguồn: mô hình, kênh truyền, cửa sổ trượt, chính sách rủi ro, lớp lọc số gọi đến, API, giao diện web, công cụ tái lập |
 | `voiceguard/static/` | Giao diện web |
 | `weights/` | Nơi đặt checkpoint; cách dựng bản 14 lớp |
-| `configs/policy/` | Ngưỡng rủi ro của bản 14 lớp theo từng kênh (FRR 1% và 7% trên In-the-Wild, window 4 s) |
+| `configs/policy/` | Ngưỡng rủi ro của bản 14 lớp theo từng kênh (FRR 1% và 7% trên In-the-Wild, window 4 s); tiền tố `control` trong trường `source` nghĩa là mô hình được huấn luyện không có codec augmentation |
 | `datasets/` | Cách lấy và chuẩn bị In-the-Wild, ASVspoof 5 |
 | `codecs/` | Các kênh truyền mô phỏng bằng ffmpeg và yêu cầu bản build |
 | `results/` | Số liệu tham chiếu để đối chiếu khi tái lập |
 | `reproduce.sh` | Toàn bộ quy trình tái lập |
+| `research/` | Mã nghiên cứu dùng để tạo số liệu của báo cáo: huấn luyện, đánh giá, phân tích, kiểm thử, kèm bảng ánh xạ từng bảng và hình tới lệnh tạo ra (`research/README.md`) |
 
 ## Cài đặt
 

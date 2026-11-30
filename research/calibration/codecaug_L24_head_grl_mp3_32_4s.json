@@ -1,0 +1,5 @@
+{
+  "t_high": 2.5755344075713277e+21,
+  "t_medium": 3.1188279140302235e+22,
+  "source": "codecaug_L24_head_grl, In-the-Wild, kênh mp3_32, window 4 s, 31779 tệp; t_medium ở FRR 7%, t_high ở FRR 1%"
+}

@@ -1,0 +1,5 @@
+{
+  "t_high": -7.24609375,
+  "t_medium": -5.0390625,
+  "source": "control_L24_head, In-the-Wild, kênh nb8k, window 4 s, 31779 tệp; t_medium ở FRR 7%, t_high ở FRR 1%"
+}

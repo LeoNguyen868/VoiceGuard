@@ -36,8 +36,10 @@ CHANNELS = {
 }
 
 
-# Codec augmentation for fine-tuning: each entry draws a bitrate per clip.
-# AMR-NB, AMR-WB and G.722 are left out on purpose, to test generalisation to unseen codecs.
+# Codec pool of the codec-augmentation experiments (research/scripts/train.py --codec_p > 0): each entry
+# draws a bitrate per clip. AMR-NB, AMR-WB and G.722 are left out on purpose, to test generalisation to
+# unseen codecs. The service never uses it: the released 14-layer model was trained without codec
+# augmentation (--codec_p 0, configs in research/configs/), since the augmented variants did worse.
 TRAIN_POOL = {
     "nb8k": lambda rng: CHANNELS["nb8k"][:2],
     "g711u": lambda rng: CHANNELS["g711u"][:2],

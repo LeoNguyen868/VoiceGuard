@@ -1,0 +1,5 @@
+{
+  "t_high": -15.0703125,
+  "t_medium": -9.21875,
+  "source": "codecaug_L12, In-the-Wild, kênh g722, window 4 s, 31779 tệp; t_medium ở FRR 7%, t_high ở FRR 1%"
+}

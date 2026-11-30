@@ -1,0 +1,174 @@
+{
+  "tag": "control_L24_head_s2028",
+  "args": {
+    "init": "ckpt/nes2netx_itw_vg.pt",
+    "la_root": "../Nes2Net/data/asvspoof2019/LA",
+    "nes2net": "../Nes2Net",
+    "tag": "control_L24_head_s2028",
+    "codec_p": 0.0,
+    "consistency": 0.0,
+    "dev_split": "dev",
+    "pool": [
+      "nb8k",
+      "g711u",
+      "g711a",
+      "gsm",
+      "opus",
+      "mp3"
+    ],
+    "rawboost": 1,
+    "num_layers": 0,
+    "epochs": 6,
+    "patience": 2,
+    "select": "last",
+    "max_steps": 0,
+    "lr": 1e-06,
+    "lr_head": 0.0001,
+    "weight_decay": 0.0001,
+    "batch_size": 4,
+    "accum": 4,
+    "amp": "bf16",
+    "grad_ckpt": false,
+    "freeze_cnn": false,
+    "freeze_bn": true,
+    "freeze_encoder": true,
+    "dev_subset": 4000,
+    "train_subset": 0,
+    "num_workers": 4,
+    "device": "cuda",
+    "seed": 2028,
+    "out_dir": "ckpt",
+    "results": "results"
+  },
+  "init_info": {
+    "source": "WavLM_Nes2Net_X_ITW.pt",
+    "source_sha256": "891de3f03cd846a5d6b69a193889440e26a5dde4028c7c4ff3bc80273987a024",
+    "converted_at": "2026-11-01T15:08:14.768568+00:00",
+    "trained": null,
+    "path": "<VOICEGUARD_RESEARCH>/ckpt/nes2netx_itw_vg.pt",
+    "num_layers": 24,
+    "dropped_layers": []
+  },
+  "history": [
+    {
+      "epoch": 0,
+      "dev_eer": 0.00205516679122223,
+      "dev_eer_per_channel": {
+        "none": 0.0,
+        "nb8k": 0.0,
+        "g711u": 0.0,
+        "gsm": 0.0,
+        "opus12": 0.0,
+        "mp3_32": 0.0
+      }
+    },
+    {
+      "epoch": 1,
+      "steps": 1586,
+      "train_loss": 0.001705679224815693,
+      "dev_eer": 0.00041782729805013927,
+      "dev_eer_per_channel": {
+        "none": 0.0,
+        "nb8k": 0.0,
+        "g711u": 0.0,
+        "gsm": 0.0,
+        "opus12": 0.0,
+        "mp3_32": 0.0
+      },
+      "minutes": 9.6,
+      "clips_per_s": 44.1,
+      "peak_gpu_mem_gb": 1.93
+    },
+    {
+      "epoch": 2,
+      "steps": 3172,
+      "train_loss": 0.001049039012113721,
+      "dev_eer": 0.0019158910252055168,
+      "dev_eer_per_channel": {
+        "none": 0.0,
+        "nb8k": 0.0,
+        "g711u": 0.0,
+        "gsm": 0.0,
+        "opus12": 0.0,
+        "mp3_32": 0.0
+      },
+      "minutes": 9.1,
+      "clips_per_s": 46.7,
+      "peak_gpu_mem_gb": 1.93
+    },
+    {
+      "epoch": 3,
+      "steps": 4758,
+      "train_loss": 0.001534257465682779,
+      "dev_eer": 0.002194442557238943,
+      "dev_eer_per_channel": {
+        "none": 0.0,
+        "nb8k": 0.0,
+        "g711u": 0.0,
+        "gsm": 0.0,
+        "opus12": 0.0,
+        "mp3_32": 0.0
+      },
+      "minutes": 9.0,
+      "clips_per_s": 46.9,
+      "peak_gpu_mem_gb": 1.93
+    },
+    {
+      "epoch": 4,
+      "steps": 6344,
+      "train_loss": 0.0006461691769895919,
+      "dev_eer": 0.002472994089272369,
+      "dev_eer_per_channel": {
+        "none": 0.0,
+        "nb8k": 0.0,
+        "g711u": 0.0,
+        "gsm": 0.0,
+        "opus12": 0.0,
+        "mp3_32": 0.0
+      },
+      "minutes": 9.0,
+      "clips_per_s": 46.8,
+      "peak_gpu_mem_gb": 1.93
+    },
+    {
+      "epoch": 5,
+      "steps": 7930,
+      "train_loss": 0.0013748160430543813,
+      "dev_eer": 0.002472994089272369,
+      "dev_eer_per_channel": {
+        "none": 0.0,
+        "nb8k": 0.0,
+        "g711u": 0.0,
+        "gsm": 0.0,
+        "opus12": 0.0,
+        "mp3_32": 0.0
+      },
+      "minutes": 9.1,
+      "clips_per_s": 46.7,
+      "peak_gpu_mem_gb": 1.93
+    },
+    {
+      "epoch": 6,
+      "steps": 9516,
+      "train_loss": 0.0006372473977921886,
+      "dev_eer": 0.002472994089272369,
+      "dev_eer_per_channel": {
+        "none": 0.0,
+        "nb8k": 0.0,
+        "g711u": 0.0,
+        "gsm": 0.0,
+        "opus12": 0.0,
+        "mp3_32": 0.0
+      },
+      "minutes": 9.0,
+      "clips_per_s": 46.8,
+      "peak_gpu_mem_gb": 1.93
+    }
+  ],
+  "best_dev_eer": null,
+  "select": "last",
+  "selected_epoch": 6,
+  "best_ckpt": "ckpt\\control_L24_head_s2028.pt",
+  "hours": 0.92,
+  "gpu": "NVIDIA GeForce RTX 5060"
+}

@@ -20,6 +20,7 @@ So với mô hình gốc 24 lớp, bản này bền hơn khi âm thanh đi qua c
 | `codecs/` | Các kênh truyền mô phỏng bằng ffmpeg và yêu cầu bản build |
 | `results/` | Số liệu tham chiếu để đối chiếu khi tái lập |
 | `reproduce.sh` | Toàn bộ quy trình tái lập |
+| `tests/` | Kiểm thử dịch vụ: xác thực, lưu trữ cuộc gọi, bản ghi âm, xác minh, danh sách số, webhook, thống kê (`python -m unittest discover -s tests -v`, chạy trên CPU với mô hình ngẫu nhiên nhỏ) |
 | `research/` | Mã nghiên cứu dùng để tạo số liệu của báo cáo: huấn luyện, đánh giá, phân tích, kiểm thử, kèm bảng ánh xạ từng bảng và hình tới lệnh tạo ra (`research/README.md`) |
 
 ## Cài đặt

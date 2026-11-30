@@ -1,6 +1,6 @@
 # Số liệu tham chiếu
 
-EER (%), khoảng tin cậy 95% bootstrap 1000 lần trong ngoặc; thấp hơn là tốt hơn. Một lần huấn luyện (một seed). Chấm trên GPU (RTX 5060). Độ chính xác số:
+EER (%), khoảng tin cậy 95% bootstrap 1000 lần trong ngoặc; thấp hơn là tốt hơn. Bảng chính dùng seed 2026; kết quả ba seed và kết quả trên nửa độc lập ở cuối tệp. Chấm trên GPU (RTX 5060). Độ chính xác số:
 - FP32: mô hình gốc trên In-the-Wild ở window 4 s, và cả hai mô hình trên In-the-Wild ở kênh gốc với toàn bộ độ dài;
 - FP16: các ô còn lại.
 
@@ -51,3 +51,34 @@ Chênh lệch FP16 so với FP32 đã đo trên In-the-Wild ở kênh gốc, win
 | Opus 12 kbit/s | 5.29 (4.84–5.72) | 1.08 (0.94–1.30) | -4.21 |
 
 Chênh lệch tính bằng điểm phần trăm (âm là bản 14 lớp tốt hơn). Khoảng tin cậy của chênh lệch dùng paired bootstrap: `python -m voiceguard.compare`.
+
+## Bản 14 lớp với ba seed (In-the-Wild, window 4 s)
+
+| Kênh | Mô hình gốc | Seed 2026 | Seed 2027 | Seed 2028 | Trung bình ± độ lệch chuẩn |
+|---|---|---|---|---|---|
+| Gốc 16 kHz | 7.62 | 6.89 | 6.85 | 6.45 | 6.73 ± 0.24 |
+| Băng hẹp 8 kHz | 9.41 | 8.03 | 8.13 | 7.44 | 7.87 ± 0.38 |
+| G.711 | 9.44 | 8.05 | 8.11 | 7.55 | 7.90 ± 0.31 |
+| GSM | 15.47 | 10.98 | 10.92 | 11.43 | 11.11 ± 0.28 |
+| Opus 12k | 14.56 | 10.69 | 10.58 | 11.27 | 10.85 ± 0.37 |
+| MP3 32k | 7.50 | 8.28 | 8.29 | 8.02 | 8.20 ± 0.15 |
+| AMR-NB | 13.29 | 11.14 | 11.08 | 11.24 | 11.15 ± 0.08 |
+| AMR-WB | 11.35 | 8.83 | 8.79 | 9.37 | 9.00 ± 0.32 |
+| G.722 | 7.78 | 7.53 | 7.45 | 6.96 | 7.31 ± 0.31 |
+
+Cấu hình huấn luyện: `research/configs/train_control_L14_head.json`, chỉ đổi `--seed`.
+
+## Nửa In-the-Wild không tham gia chọn lớp (window 4 s, 15.890 đoạn)
+
+Danh sách đoạn: `research/splits/itw_eval_half.txt`. Chênh lệch EER (điểm) so với mô hình gốc, khoảng tin cậy 95% bootstrap ghép cặp cho seed 2026.
+
+| Kênh | Mô hình gốc | Δ seed 2026 | Δ seed 2027 | Δ seed 2028 |
+|---|---|---|---|---|
+| Gốc 16 kHz | 7.53 | −0.66 (−1.09; −0.29) | −0.62 | −1.00 |
+| GSM | 15.03 | −4.26 (−4.89; −3.64) | −4.32 | −3.76 |
+| Opus 12k | 14.46 | −3.69 (−4.28; −3.13) | −3.78 | −3.10 |
+| AMR-NB | 13.22 | −2.18 (−2.73; −1.71) | −2.24 | −2.18 |
+| AMR-WB | 11.38 | −2.58 (−3.05; −2.08) | −2.61 | −2.07 |
+| MP3 32k | 7.40 | +0.71 (+0.35; +1.22) | +0.81 | +0.36 |
+
+Lệnh: `research/scripts/fuse_scores.py --labels research/splits/itw_eval_half.txt --ref <kênh>_4s --combo L14=control_L14_head_<kênh>_4s`.

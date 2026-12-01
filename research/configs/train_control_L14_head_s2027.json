@@ -1,0 +1,198 @@
+{
+  "tag": "control_L14_head_s2027",
+  "args": {
+    "init": "ckpt/nes2netx_itw_vg.pt",
+    "la_root": "../Nes2Net/data/asvspoof2019/LA",
+    "nes2net": "../Nes2Net",
+    "tag": "control_L14_head_s2027",
+    "codec_p": 0.0,
+    "consistency": 0.0,
+    "dev_split": "dev",
+    "pool": [
+      "nb8k",
+      "g711u",
+      "g711a",
+      "gsm",
+      "opus",
+      "mp3"
+    ],
+    "rawboost": 1,
+    "num_layers": 14,
+    "epochs": 6,
+    "patience": 2,
+    "select": "last",
+    "max_steps": 0,
+    "lr": 1e-06,
+    "lr_head": 0.0001,
+    "weight_decay": 0.0001,
+    "batch_size": 4,
+    "accum": 4,
+    "amp": "bf16",
+    "grad_ckpt": false,
+    "freeze_cnn": false,
+    "freeze_bn": true,
+    "bn_recalib": 0,
+    "freeze_encoder": true,
+    "dev_subset": 4000,
+    "train_subset": 0,
+    "extra_bona": null,
+    "extra_items": null,
+    "grl": 0.0,
+    "grl_side": "all",
+    "grl_norm": "none",
+    "grl_clip": 0.0,
+    "num_workers": 4,
+    "device": "cuda",
+    "seed": 2027,
+    "out_dir": "ckpt",
+    "results": "results"
+  },
+  "init_info": {
+    "source": "WavLM_Nes2Net_X_ITW.pt",
+    "source_sha256": "891de3f03cd846a5d6b69a193889440e26a5dde4028c7c4ff3bc80273987a024",
+    "converted_at": "2026-11-01T15:08:14.768568+00:00",
+    "trained": null,
+    "path": "ckpt/nes2netx_itw_vg.pt",
+    "num_layers": 14,
+    "dropped_layers": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ]
+  },
+  "class_weight": [
+    0.1,
+    0.9
+  ],
+  "n_train": 25380,
+  "bn_recalib": null,
+  "history": [
+    {
+      "epoch": 0,
+      "dev_eer": 0.4902472994089272,
+      "dev_eer_per_channel": {
+        "none": 0.4930323299888517,
+        "nb8k": 0.4816053511705686,
+        "g711u": 0.49958263772954925,
+        "gsm": 0.5144480997741334,
+        "opus12": 0.48512197521148925,
+        "mp3_32": 0.4562020460358056
+      }
+    },
+    {
+      "epoch": 1,
+      "steps": 1586,
+      "train_loss": 0.31970454686829497,
+      "dev_eer": 0.004945988178544738,
+      "dev_eer_per_channel": {
+        "none": 0.0008361204013377926,
+        "nb8k": 0.0,
+        "g711u": 0.0,
+        "gsm": 0.01486546204458411,
+        "opus12": 0.0008361204013377926,
+        "mp3_32": 0.0
+      },
+      "minutes": 8.1,
+      "clips_per_s": 52.4,
+      "peak_gpu_mem_gb": 1.46
+    },
+    {
+      "epoch": 2,
+      "steps": 3172,
+      "train_loss": 0.006605456352132994,
+      "dev_eer": 0.004945988178544738,
+      "dev_eer_per_channel": {
+        "none": 0.0008361204013377926,
+        "nb8k": 0.0,
+        "g711u": 0.0,
+        "gsm": 0.0025041736227045075,
+        "opus12": 0.0008361204013377926,
+        "mp3_32": 0.0
+      },
+      "minutes": 7.4,
+      "clips_per_s": 57.1,
+      "peak_gpu_mem_gb": 1.46
+    },
+    {
+      "epoch": 3,
+      "steps": 4758,
+      "train_loss": 0.006743372673340623,
+      "dev_eer": 0.004945988178544738,
+      "dev_eer_per_channel": {
+        "none": 0.0008361204013377926,
+        "nb8k": 0.0,
+        "g711u": 0.0,
+        "gsm": 0.0008347245409015025,
+        "opus12": 0.0008361204013377926,
+        "mp3_32": 0.0
+      },
+      "minutes": 7.4,
+      "clips_per_s": 56.8,
+      "peak_gpu_mem_gb": 1.46
+    },
+    {
+      "epoch": 4,
+      "steps": 6344,
+      "train_loss": 0.006303528023215541,
+      "dev_eer": 0.004945988178544738,
+      "dev_eer_per_channel": {
+        "none": 0.0008361204013377926,
+        "nb8k": 0.0,
+        "g711u": 0.0,
+        "gsm": 0.0,
+        "opus12": 0.0008361204013377926,
+        "mp3_32": 0.0
+      },
+      "minutes": 7.3,
+      "clips_per_s": 57.8,
+      "peak_gpu_mem_gb": 1.46
+    },
+    {
+      "epoch": 5,
+      "steps": 7930,
+      "train_loss": 0.0024851683576997924,
+      "dev_eer": 0.004945988178544738,
+      "dev_eer_per_channel": {
+        "none": 0.0008361204013377926,
+        "nb8k": 0.0,
+        "g711u": 0.0,
+        "gsm": 0.0,
+        "opus12": 0.0008361204013377926,
+        "mp3_32": 0.0
+      },
+      "minutes": 7.3,
+      "clips_per_s": 58.1,
+      "peak_gpu_mem_gb": 1.46
+    },
+    {
+      "epoch": 6,
+      "steps": 9516,
+      "train_loss": 0.0012078270717748982,
+      "dev_eer": 0.004945988178544738,
+      "dev_eer_per_channel": {
+        "none": 0.0008361204013377926,
+        "nb8k": 0.0,
+        "g711u": 0.0,
+        "gsm": 0.0,
+        "opus12": 0.0008361204013377926,
+        "mp3_32": 0.0
+      },
+      "minutes": 7.3,
+      "clips_per_s": 57.6,
+      "peak_gpu_mem_gb": 1.46
+    }
+  ],
+  "best_dev_eer": null,
+  "select": "last",
+  "selected_epoch": 6,
+  "best_ckpt": "ckpt/control_L14_head_s2027.pt",
+  "hours": 0.75,
+  "gpu": "NVIDIA GeForce RTX 5060"
+}

@@ -70,15 +70,18 @@ Cấu hình huấn luyện: `research/configs/train_control_L14_head.json`, ch�
 
 ## Nửa In-the-Wild không tham gia chọn lớp (window 4 s, 15.890 đoạn)
 
-Danh sách đoạn: `research/splits/itw_eval_half.txt`. Chênh lệch EER (điểm) so với mô hình gốc, khoảng tin cậy 95% bootstrap ghép cặp cho seed 2026.
+Danh sách đoạn: `research/splits/itw_eval_half.txt`. Chênh lệch EER (điểm) so với mô hình gốc, trong ngoặc là khoảng tin cậy 95% bootstrap ghép cặp 1000 lần. Tệp gốc: `research/results/evalhalf/`.
 
 | Kênh | Mô hình gốc | Δ seed 2026 | Δ seed 2027 | Δ seed 2028 |
 |---|---|---|---|---|
-| Gốc 16 kHz | 7.53 | −0.66 (−1.09; −0.29) | −0.62 | −1.00 |
-| GSM | 15.03 | −4.26 (−4.89; −3.64) | −4.32 | −3.76 |
-| Opus 12k | 14.46 | −3.69 (−4.28; −3.13) | −3.78 | −3.10 |
-| AMR-NB | 13.22 | −2.18 (−2.73; −1.71) | −2.24 | −2.18 |
-| AMR-WB | 11.38 | −2.58 (−3.05; −2.08) | −2.61 | −2.07 |
-| MP3 32k | 7.40 | +0.71 (+0.35; +1.22) | +0.81 | +0.36 |
+| Gốc 16 kHz | 7.53 | −0.66 (−1.09; −0.29) | −0.62 (−1.13; −0.28) | −1.00 (−1.44; −0.65) |
+| Băng hẹp 8 kHz | 9.36 | −1.37 (−1.79; −0.98) | −1.39 (−1.83; −0.97) | −1.96 (−2.35; −1.54) |
+| G.711 | 9.44 | −1.33 (−1.76; −0.95) | −1.42 (−1.85; −1.01) | −1.93 (−2.36; −1.52) |
+| GSM | 15.03 | −4.26 (−4.89; −3.64) | −4.32 (−4.91; −3.73) | −3.76 (−4.40; −3.12) |
+| Opus 12k | 14.46 | −3.69 (−4.28; −3.13) | −3.78 (−4.35; −3.25) | −3.10 (−3.68; −2.52) |
+| MP3 32k | 7.40 | +0.71 (+0.35; +1.22) | +0.81 (+0.39; +1.27) | +0.36 (−0.03; +0.85) |
+| AMR-NB | 13.22 | −2.18 (−2.73; −1.71) | −2.24 (−2.78; −1.79) | −2.18 (−2.72; −1.71) |
+| AMR-WB | 11.38 | −2.58 (−3.05; −2.08) | −2.61 (−3.15; −2.13) | −2.07 (−2.61; −1.54) |
+| G.722 | 7.67 | −0.07 (−0.48; +0.35) | −0.28 (−0.64; +0.18) | −0.69 (−1.05; −0.21) |
 
-Lệnh: `research/scripts/fuse_scores.py --labels research/splits/itw_eval_half.txt --ref <kênh>_4s --combo L14=control_L14_head_<kênh>_4s`.
+Lệnh: `research/scripts/fuse_scores.py --labels research/splits/itw_eval_half.txt --ref <kênh>_4s --combo L14=control_L14_head_<kênh>_4s --combo L14_s2027=control_L14_head_s2027_<kênh>_4s --combo L14_s2028=control_L14_head_s2028_<kênh>_4s`.

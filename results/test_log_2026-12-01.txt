@@ -1,0 +1,78 @@
+# VoiceGuard test run 2026-12-01T22:20:33+07:00
+# commit 5c42b2d
+# python 3.12.11 torch 2.14.1+cu130
+#  A....D libopencore_amrnb    OpenCORE AMR-NB (Adaptive Multi-Rate Narrow-Band) (codec amr_nb)
+#  A....D libvo_amrwbenc       Android VisualOn AMR-WB (Adaptive Multi-Rate Wide-Band) (codec amr_wb)
+## research/tests/test_pipeline.py
+model: tiny (~2 M params)
+ok test_conversion_roundtrip
+ok test_unknown_key_is_an_error
+ok test_detector_window_and_full
+ok test_short_clip_is_tiled_to_window
+ok test_channels_keep_length
+ok test_eer_known_values
+exit=0
+## research/tests/test_training.py
+ok test_truncation
+ok test_criteria: {'clean': 'L2', 'g711u': 'L1', 'gsm': 'FAIL'}
+ok test_train_codec_aug: [0.5, 0.5]
+ok test_train_truncated_control
+ok test_train_select_last
+ok test_train_freeze_encoder
+ok test_train_extra_bona: [0.375, 0.625]
+ok test_train_grl (all): codec loss 8.366 acc 0.25 lambda at end 1.0
+ok test_train_grl (bona): codec loss 2.206 acc 0.25 lambda at end 1.0
+ok test_bn_recalib: 71 BatchNorm layers, 40 clips in batches of 32
+ok test_consistency_loss
+ok test_train_consistency: consistency 0.0062
+ok test_distill_student: loss 0.082 -> 0.010
+ok test_distill_script: 18 tensors trained, loss 0.7462
+ok test_paired_delta_speaker_ci: clip CI width 3.3 speaker CI width 15.61
+ok test_layer_stats_and_probe
+ok test_layer_stats_matches_early_exit
+ok test_shortcut_cues_sources
+ok test_layer_probe_finds_the_informative_layer: {'0': 0.538, '1': 0.0, '2': 0.507}
+ok test_probe_vi: layer 1 test EER 0.004 | state 2 on unseen systems 0.524
+ok test_adabn: 71 BN layers; 7 bona fide clips adapt, 20 scored
+ok test_eval_shared: max score difference 1.49e-07
+viz_layers ok
+all training-tooling tests passed
+exit=0
+## research/tests/test_api.py
+ok   GET /health: thiết bị cpu, 10 kênh
+ok   Tệp WAV 9.5 s, window: HTTP 200, 4 window, mức LOW, suy luận 144 ms
+ok   Mô phỏng kênh G.711: HTTP 200
+ok   Tệp FLAC, toàn bộ tệp: HTTP 200, 1 đoạn
+ok   Âm thanh 0.3 s (quá ngắn): HTTP 422
+ok   Tệp không phải âm thanh: HTTP 415
+ok   Kênh không hỗ trợ (G.729): HTTP 422
+ok   Chế độ không hợp lệ: HTTP 422
+ok   Tệp im lặng: HTTP 422
+ok   Số trong blacklist: HTTP 200, mức HIGH, không chạy mô hình
+ok   Số chưa biết: HTTP 200, mức LOW -> MEDIUM
+ok   Số khách hàng đã đăng ký: HTTP 200, mức LOW (không đổi)
+ok   Cuộc gọi streaming 6 s: cửa sổ mới sau mỗi đoạn 2 s: [0, 1, 1]; kết thúc với 2 window
+ok   Cuộc gọi streaming từ số blacklist: mức HIGH, 0 window được chấm
+ok   Gom batch giữa các cuộc gọi: 4 cuộc gọi đồng thời: 4 window trong 1 batch
+ok   Audit log: 12 bản ghi cho 12 yêu cầu hợp lệ, có hash, không có âm thanh và số điện thoại
+exit=0
+## tests/test_service.py
+test_console_endpoints_need_a_session_and_reject_the_pbx_key (test_service.ServiceTest.test_console_endpoints_need_a_session_and_reject_the_pbx_key) ... ok
+test_expired_recordings_are_purged (test_service.ServiceTest.test_expired_recordings_are_purged) ... ok
+test_fraud_verdict_blacklists_the_caller_and_alerts (test_service.ServiceTest.test_fraud_verdict_blacklists_the_caller_and_alerts) ... ok
+test_health_is_minimal_without_login (test_service.ServiceTest.test_health_is_minimal_without_login) ... ok
+test_hold_and_transfer_reach_the_webhook (test_service.ServiceTest.test_hold_and_transfer_reach_the_webhook) ... ok
+test_lockout_after_five_failed_logins (test_service.ServiceTest.test_lockout_after_five_failed_logins) ... ok
+test_no_recording_when_recording_is_off (test_service.ServiceTest.test_no_recording_when_recording_is_off) ... ok
+test_number_lists_add_and_remove (test_service.ServiceTest.test_number_lists_add_and_remove) ... ok
+test_password_is_hashed_with_pbkdf2 (test_service.ServiceTest.test_password_is_hashed_with_pbkdf2) ... ok
+test_samples_need_login_and_stay_inside_their_folder (test_service.ServiceTest.test_samples_need_login_and_stay_inside_their_folder) ... ok
+test_session_cookie_flags (test_service.ServiceTest.test_session_cookie_flags) ... ok
+test_stats_count_calls_by_peak_level (test_service.ServiceTest.test_stats_count_calls_by_peak_level) ... ok
+test_unknown_caller_is_recorded_and_stored_without_the_number (test_service.ServiceTest.test_unknown_caller_is_recorded_and_stored_without_the_number) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 3.965s
+
+OK
+exit=0

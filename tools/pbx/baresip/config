@@ -1,0 +1,13 @@
+# baresip 1.0 config for the VoiceGuard demo attacker: plays a WAV file as its microphone.
+# call_fake.sh replaces @WAV@ with the prepared 8 kHz mono file (same rate as G.711, no resampling).
+sip_listen		0.0.0.0:5070
+audio_source		aufile,@WAV@
+audio_player		pulse,default
+audio_alert		pulse,default
+module_path		/usr/lib/baresip/modules
+module			stdio.so
+module			g711.so
+module			aufile.so
+module			pulse.so
+module_app		account.so
+module_app		menu.so

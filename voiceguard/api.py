@@ -270,6 +270,12 @@ def _bootstrap_admin():
     st.set_user("admin", pw, "Quản trị hệ thống")
 
 
+@app.get("/favicon.svg")
+@app.get("/favicon.ico")
+def favicon():
+    return FileResponse(STATIC / "favicon.svg", media_type="image/svg+xml", headers={"Cache-Control": "max-age=86400"})
+
+
 @app.get("/login")
 def login_page(request: Request):
     if _store().session_user(request.cookies.get(COOKIE)):
